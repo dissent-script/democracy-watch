@@ -3,12 +3,9 @@ import { statusLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const statusClass: Record<string, string> = {
-  present:
-    "border-transparent bg-[color-mix(in_oklch,var(--chart-3)_18%,transparent)] text-[color-mix(in_oklch,var(--chart-5)_85%,var(--foreground))]",
-  excused:
-    "border-transparent bg-secondary text-secondary-foreground",
-  absent:
-    "border-transparent bg-destructive/10 text-destructive",
+  present: "border-border bg-secondary text-secondary-foreground",
+  excused: "border-border bg-muted text-foreground",
+  absent: "border-transparent bg-destructive/12 text-destructive",
 };
 
 export function StatusBadge({
@@ -19,10 +16,7 @@ export function StatusBadge({
   className?: string;
 }) {
   return (
-    <Badge
-      variant="outline"
-      className={cn(statusClass[status] ?? "", className)}
-    >
+    <Badge variant="outline" className={cn("h-6 px-2.5 text-xs", statusClass[status] ?? "", className)}>
       {statusLabel(status)}
     </Badge>
   );

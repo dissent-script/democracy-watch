@@ -32,8 +32,8 @@ function RootComponent() {
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
           <Outlet />
         </main>
-        <footer className="border-t border-border/80">
-          <div className="mx-auto w-full max-w-6xl px-4 py-5 text-sm text-muted-foreground sm:px-6">
+        <footer className="border-t border-border">
+          <div className="mx-auto w-full max-w-6xl px-4 py-5 text-sm leading-relaxed text-muted-foreground sm:px-6">
             Données issues des comptes rendus officiels. Dernière mise à jour :{" "}
             {meta.generated_at.slice(0, 10)}. La participation à un vote n’est pas une mesure de
             présence physique.

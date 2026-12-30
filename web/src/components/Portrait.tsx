@@ -22,13 +22,11 @@ export function Portrait({
   return (
     <Avatar
       size={avatarSize}
-      className={cn("bg-muted", className)}
+      className={cn("shrink-0 bg-muted", className)}
       style={{ width: size, height: size }}
     >
-      {enabled && photo ? (
-        <AvatarImage src={photo} alt="" />
-      ) : null}
-      <AvatarFallback aria-hidden="true" className="text-[0.7em] font-semibold text-primary">
+      {enabled && photo ? <AvatarImage src={photo} alt="" /> : null}
+      <AvatarFallback aria-hidden="true" className="text-[0.7em] font-medium text-foreground">
         {initials}
       </AvatarFallback>
     </Avatar>

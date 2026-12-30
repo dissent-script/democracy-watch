@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { PageHeader } from "@/components/PageHeader";
 import { Portrait } from "@/components/Portrait";
-import { StatCard } from "@/components/StatCard";
+import { StatStrip } from "@/components/StatStrip";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -39,41 +40,40 @@ function DeputyPage() {
           photo={mp.photo}
           firstName={mp.first_name}
           lastName={mp.last_name}
-          size={96}
-          className="size-24!"
+          size={80}
+          className="size-20!"
         />
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold sm:text-4xl">
-            {mp.first_name} {mp.last_name}
-          </h1>
-          <p className="text-muted-foreground">
-            {mp.party}
-            {mp.mandate_start ? ` · mandat depuis le ${mp.mandate_start}` : ""}
-            {mp.mandate_end ? ` · fin le ${mp.mandate_end}` : ""}
-          </p>
-          <p className="text-sm">
-            <a
-              href={mp.source_url}
-              className="text-foreground underline-offset-2 hover:underline"
-            >
-              Fiche officielle à la Chambre
-            </a>
-          </p>
+        <div className="min-w-0 space-y-2">
+          <PageHeader
+            title={`${mp.first_name} ${mp.last_name}`}
+            meta={
+              <>
+                {mp.party}
+                {mp.mandate_start ? ` · mandat depuis le ${mp.mandate_start}` : ""}
+                {mp.mandate_end ? ` · fin le ${mp.mandate_end}` : ""}
+              </>
+            }
+          />
+          <a href={mp.source_url} className="text-link text-sm">
+            Fiche officielle à la Chambre
+          </a>
         </div>
       </div>
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard value={pct(stats.absence_rate)} label="taux d’absence" />
-        <StatCard value={pct(stats.participation_rate)} label="participation aux votes" />
-        <StatCard
-          value={`${stats.sessions_present ?? "—"}/${stats.sessions_eligible ?? "—"}`}
-          label="séances avec au moins un vote"
-        />
-        <StatCard
-          value={stats.sessions_absent ?? "—"}
-          label="séances sans vote, sans excuse relevée"
-        />
-      </section>
+      <StatStrip
+        items={[
+          { value: pct(stats.absence_rate), label: "taux d’absence" },
+          { value: pct(stats.participation_rate), label: "participation aux votes" },
+          {
+            value: `${stats.sessions_present ?? "—"}/${stats.sessions_eligible ?? "—"}`,
+            label: "séances avec au moins un vote",
+          },
+          {
+            value: stats.sessions_absent ?? "—",
+            label: "séances sans vote, sans excuse relevée",
+          },
+        ]}
+      />
 
       <Table>
         <TableHeader>
@@ -81,7 +81,7 @@ function DeputyPage() {
             <TableHead>Séance</TableHead>
             <TableHead>Statut</TableHead>
             <TableHead className="text-right">Votes pris</TableHead>
-            <TableHead className="text-right">Participation</TableHead>
+            <TableHead className="hidden text-right sm:table-cell">Participation</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -94,7 +94,7 @@ function DeputyPage() {
                   <Link
                     to="/seances/$sessionId"
                     params={{ sessionId: row.session_id }}
-                    className="font-medium text-foreground underline-offset-2 hover:underline"
+                    className="font-medium text-foreground hover:underline"
                   >
                     {formatDate(row.date)}
                   </Link>
@@ -102,7 +102,9 @@ function DeputyPage() {
                 </TableCell>
                 <TableCell>
                   {row.vote_count === 0 ? (
-                    <Badge variant="outline">Pas de vote nominatif</Badge>
+                    <Badge variant="outline" className="h-6 px-2.5">
+                      Pas de vote nominatif
+                    </Badge>
                   ) : (
                     <StatusBadge status={row.status} />
                   )}
@@ -110,7 +112,7 @@ function DeputyPage() {
                 <TableCell className="text-right tabular-nums">
                   {row.vote_count === 0 ? "—" : `${row.votes_taken}/${row.vote_count}`}
                 </TableCell>
-                <TableCell className="text-right tabular-nums">
+                <TableCell className="hidden text-right tabular-nums sm:table-cell">
                   {row.vote_count === 0 ? "—" : pct(row.participation_rate)}
                 </TableCell>
               </TableRow>
