@@ -1,0 +1,212 @@
+{
+  "id": "07288",
+  "slug": "ramlot-carmen",
+  "first_name": "Carmen",
+  "last_name": "Ramlot",
+  "party": "Les Engagés",
+  "language": "",
+  "mandate_start": null,
+  "mandate_end": null,
+  "source_url": "https://www.dekamer.be/kvvcr/showpage.cfm?section=/depute&language=fr&cfm=cvview54.cfm?key=07288&lactivity=56",
+  "photo": "/portraits/07288.webp",
+  "stats": {
+    "id": "07288",
+    "slug": "ramlot-carmen",
+    "first_name": "Carmen",
+    "last_name": "Ramlot",
+    "party": "Les Engagés",
+    "sessions_eligible": 14,
+    "sessions_present": 14,
+    "sessions_excused": 0,
+    "sessions_absent": 0,
+    "absence_rate": 0.0,
+    "excused_rate": 0.0,
+    "presence_rate": 1.0,
+    "participation_rate": 1.0,
+    "votes_taken": 187,
+    "votes_total": 187,
+    "photo": "/portraits/07288.webp"
+  },
+  "history": [
+    {
+      "session_id": "56-142",
+      "date": "2026-10-01",
+      "slot": "jeudi PM",
+      "vote_count": 3,
+      "status": "present",
+      "votes_taken": 3,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-143",
+      "date": "2026-10-08",
+      "slot": "jeudi PM",
+      "vote_count": 5,
+      "status": "present",
+      "votes_taken": 5,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-144",
+      "date": "2026-10-13",
+      "slot": "mardi PM",
+      "vote_count": 1,
+      "status": "present",
+      "votes_taken": 1,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-145",
+      "date": "2026-10-15",
+      "slot": "jeudi PM",
+      "vote_count": 8,
+      "status": "present",
+      "votes_taken": 8,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-146",
+      "date": "2026-10-22",
+      "slot": "jeudi PM",
+      "vote_count": 27,
+      "status": "present",
+      "votes_taken": 27,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-147",
+      "date": "2026-11-05",
+      "slot": "jeudi PM",
+      "vote_count": 1,
+      "status": "present",
+      "votes_taken": 1,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-148",
+      "date": "2026-11-05",
+      "slot": "jeudi Soir",
+      "vote_count": 9,
+      "status": "present",
+      "votes_taken": 9,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-149",
+      "date": "2026-11-12",
+      "slot": "jeudi PM",
+      "vote_count": 4,
+      "status": "present",
+      "votes_taken": 4,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-150",
+      "date": "2026-11-19",
+      "slot": "jeudi PM",
+      "vote_count": 0,
+      "status": "absent",
+      "votes_taken": 0,
+      "participation_rate": null,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-151",
+      "date": "2026-11-19",
+      "slot": "jeudi Soir",
+      "vote_count": 12,
+      "status": "present",
+      "votes_taken": 12,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-152",
+      "date": "2026-11-26",
+      "slot": "jeudi PM",
+      "vote_count": 7,
+      "status": "present",
+      "votes_taken": 7,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-153",
+      "date": "2026-12-03",
+      "slot": "jeudi PM",
+      "vote_count": 8,
+      "status": "present",
+      "votes_taken": 8,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-154",
+      "date": "2026-12-10",
+      "slot": "jeudi PM",
+      "vote_count": 0,
+      "status": "absent",
+      "votes_taken": 0,
+      "participation_rate": null,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-155",
+      "date": "2026-12-10",
+      "slot": "jeudi Soir",
+      "vote_count": 2,
+      "status": "present",
+      "votes_taken": 2,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-156",
+      "date": "2026-12-15",
+      "slot": "mardi PM",
+      "vote_count": 23,
+      "status": "present",
+      "votes_taken": 23,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-157",
+      "date": "2026-12-15",
+      "slot": "mardi Soir",
+      "vote_count": 0,
+      "status": "absent",
+      "votes_taken": 0,
+      "participation_rate": null,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-158",
+      "date": "2026-12-16",
+      "slot": "mercredi PM",
+      "vote_count": 0,
+      "status": "absent",
+      "votes_taken": 0,
+      "participation_rate": null,
+      "excuse_reason": null
+    },
+    {
+      "session_id": "56-159",
+      "date": "2026-12-17",
+      "slot": "jeudi PM",
+      "vote_count": 77,
+      "status": "present",
+      "votes_taken": 77,
+      "participation_rate": 1.0,
+      "excuse_reason": null
+    }
+  ]
+}

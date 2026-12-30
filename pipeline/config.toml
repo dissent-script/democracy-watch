@@ -1,0 +1,21 @@
+# Democracy Watch pipeline configuration.
+# Paths are relative to the repository root.
+
+legislature = 56
+# POC window: roughly the last three months of plenary sittings.
+# Set start_date = "2024-07-04" to backfill the whole 56th legislature.
+start_date = "2026-10-01"
+# Empty end_date means "today".
+end_date = ""
+
+# Official portraits from the Chamber website.
+# Set to false (or export DW_PHOTOS_ENABLED=false) to skip downloads and hide photos.
+photos_enabled = true
+
+user_agent = "DemocracyWatch/0.1 (independent research; +https://github.com/dissent-script/democracy-watch)"
+request_pause_seconds = 0.35
+
+raw_dir = "data/raw"
+processed_dir = "data/processed"
+site_data_dir = "web/public/data"
+portraits_dir = "web/public/portraits"
