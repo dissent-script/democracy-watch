@@ -1,8 +1,22 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Portrait } from "../components/Portrait";
-import { getIndex } from "../lib/data";
-import { pct } from "../lib/format";
+import { Portrait } from "@/components/Portrait";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { getIndex } from "@/lib/data";
+import { pct } from "@/lib/format";
 
 export const Route = createFileRoute("/deputes/")({
   component: DeputiesPage,
@@ -34,80 +48,87 @@ function DeputiesPage() {
     });
   }, [data.members, party, query, sort, desc]);
 
+  function toggleSort(next: SortKey, defaultDesc: boolean) {
+    if (sort === next) setDesc((value) => !value);
+    else {
+      setSort(next);
+      setDesc(defaultDesc);
+    }
+  }
+
   return (
-    <>
-      <h1>Classement des députés</h1>
-      <p className="lede">
-        Le taux d’absence est la part des séances avec vote nominatif où le député n’a voté aucune
-        fois. Le taux de participation mesure la part des votes de ces séances auxquels il a pris part.
-      </p>
-      <div className="toolbar">
-        <input
+    <div className="space-y-6">
+      <div className="space-y-3">
+        <h1 className="text-3xl font-semibold sm:text-4xl">Classement des députés</h1>
+        <p className="max-w-3xl text-muted-foreground leading-relaxed">
+          Le taux d’absence est la part des séances avec vote nominatif où le député n’a voté aucune
+          fois. Le taux de participation mesure la part des votes de ces séances auxquels il a pris
+          part.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Rechercher un nom"
           aria-label="Rechercher un nom"
+          className="max-w-xs"
         />
-        <select value={party} onChange={(event) => setParty(event.target.value)} aria-label="Filtrer par parti">
-          <option value="tous">Tous les groupes</option>
+        <NativeSelect
+          value={party}
+          onChange={(event) => setParty(event.target.value)}
+          aria-label="Filtrer par parti"
+        >
+          <NativeSelectOption value="tous">Tous les groupes</NativeSelectOption>
           {parties.map((item) => (
-            <option key={item} value={item}>
+            <NativeSelectOption key={item} value={item}>
               {item}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
-        <button
-          className={sort === "absence_rate" ? "active" : ""}
-          onClick={() => {
-            if (sort === "absence_rate") setDesc((value) => !value);
-            else {
-              setSort("absence_rate");
-              setDesc(true);
-            }
-          }}
+        </NativeSelect>
+        <Button
+          variant={sort === "absence_rate" ? "secondary" : "outline"}
+          size="sm"
+          onClick={() => toggleSort("absence_rate", true)}
         >
-          Absence
-        </button>
-        <button
-          className={sort === "participation_rate" ? "active" : ""}
-          onClick={() => {
-            if (sort === "participation_rate") setDesc((value) => !value);
-            else {
-              setSort("participation_rate");
-              setDesc(true);
-            }
-          }}
+          Absence{sort === "absence_rate" ? (desc ? " ↓" : " ↑") : ""}
+        </Button>
+        <Button
+          variant={sort === "participation_rate" ? "secondary" : "outline"}
+          size="sm"
+          onClick={() => toggleSort("participation_rate", true)}
         >
-          Participation
-        </button>
-        <button
-          className={sort === "last_name" ? "active" : ""}
-          onClick={() => {
-            if (sort === "last_name") setDesc((value) => !value);
-            else {
-              setSort("last_name");
-              setDesc(false);
-            }
-          }}
+          Participation{sort === "participation_rate" ? (desc ? " ↓" : " ↑") : ""}
+        </Button>
+        <Button
+          variant={sort === "last_name" ? "secondary" : "outline"}
+          size="sm"
+          onClick={() => toggleSort("last_name", false)}
         >
-          Nom
-        </button>
+          Nom{sort === "last_name" ? (desc ? " ↓" : " ↑") : ""}
+        </Button>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Député</th>
-            <th>Groupe</th>
-            <th className="num">Absence</th>
-            <th className="num">Participation</th>
-            <th className="num">Séances sans vote</th>
-          </tr>
-        </thead>
-        <tbody>
+
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Député</TableHead>
+            <TableHead>Groupe</TableHead>
+            <TableHead className="text-right">Absence</TableHead>
+            <TableHead className="text-right">Participation</TableHead>
+            <TableHead className="text-right">Séances sans vote</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {rows.map((member) => (
-            <tr key={member.id}>
-              <td>
-                <Link to="/deputes/$slug" params={{ slug: member.slug ?? member.id }} className="person">
+            <TableRow key={member.id}>
+              <TableCell>
+                <Link
+                  to="/deputes/$slug"
+                  params={{ slug: member.slug ?? member.id }}
+                  className="inline-flex items-center gap-2.5 font-medium text-foreground no-underline hover:underline"
+                >
                   <Portrait
                     photo={member.photo}
                     firstName={member.first_name}
@@ -118,17 +139,19 @@ function DeputiesPage() {
                     {member.first_name} {member.last_name}
                   </span>
                 </Link>
-              </td>
-              <td>{member.party}</td>
-              <td className="num">{pct(member.absence_rate)}</td>
-              <td className="num">{pct(member.participation_rate)}</td>
-              <td className="num">
+              </TableCell>
+              <TableCell>{member.party}</TableCell>
+              <TableCell className="text-right tabular-nums">{pct(member.absence_rate)}</TableCell>
+              <TableCell className="text-right tabular-nums">
+                {pct(member.participation_rate)}
+              </TableCell>
+              <TableCell className="text-right tabular-nums">
                 {member.sessions_absent}/{member.sessions_eligible}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-    </>
+        </TableBody>
+      </Table>
+    </div>
   );
 }
