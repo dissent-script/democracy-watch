@@ -1,6 +1,7 @@
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { getIndex } from "../lib/data";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getIndex } from "@/lib/data";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -17,13 +18,7 @@ export const Route = createRootRoute({
           "Suivi indépendant de la participation des députés fédéraux belges aux votes nominatifs en séance plénière.",
       },
     ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;550;650;700&family=Source+Serif+4:wght@560;650&display=swap",
-      },
-    ],
+    links: [{ rel: "stylesheet", href: appCss }],
   }),
   component: RootComponent,
 });
@@ -32,39 +27,16 @@ function RootComponent() {
   const meta = getIndex().meta;
   return (
     <RootDocument>
-      <div className="shell">
-        <header className="topbar">
-          <div className="topbar-inner">
-            <Link to="/" className="brand">
-              <strong>Democracy Watch</strong>
-              <span>Chambre des représentants · législature {meta.legislature}</span>
-            </Link>
-            <nav>
-              <Link to="/" activeProps={{ className: "active" }}>
-                Séances
-              </Link>
-              <Link to="/deputes" activeProps={{ className: "active" }}>
-                Députés
-              </Link>
-              <Link to="/partis" activeProps={{ className: "active" }}>
-                Partis
-              </Link>
-              <Link to="/methodologie" activeProps={{ className: "active" }}>
-                Méthodologie
-              </Link>
-              <Link to="/credits" activeProps={{ className: "active" }}>
-                Crédits
-              </Link>
-            </nav>
-          </div>
-        </header>
-        <main className="page">
+      <div className="flex min-h-svh flex-col">
+        <SiteHeader legislature={meta.legislature} />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
           <Outlet />
         </main>
-        <footer>
-          <div className="footer-inner">
-            Données issues des comptes rendus officiels. Dernière mise à jour : {meta.generated_at.slice(0, 10)}.
-            La participation à un vote n’est pas une mesure de présence physique.
+        <footer className="border-t border-border">
+          <div className="mx-auto w-full max-w-6xl px-4 py-5 text-sm leading-relaxed text-muted-foreground sm:px-6">
+            Données issues des comptes rendus officiels. Dernière mise à jour :{" "}
+            {meta.generated_at.slice(0, 10)}. La participation à un vote n’est pas une mesure de
+            présence physique.
           </div>
         </footer>
       </div>

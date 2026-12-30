@@ -57,7 +57,6 @@ export type MpDetail = {
     session_id: string;
     date: string;
     slot: string;
-    vote_count: number;
     status: string;
     votes_taken: number;
     vote_count: number;
