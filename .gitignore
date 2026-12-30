@@ -1,0 +1,20 @@
+# Dependencies and builds
+node_modules/
+web/node_modules/
+web/dist/
+web/.tanstack/
+web/.netlify/
+.netlify/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+pipeline/.venv/
+
+# Raw downloads are cached locally and in CI, not committed.
+data/raw/
+
+# OS
+.DS_Store

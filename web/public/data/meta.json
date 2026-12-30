@@ -1,0 +1,33 @@
+{
+  "project": "Democracy Watch",
+  "legislature": 56,
+  "period_start": "2026-10-01",
+  "period_end": "2026-12-30",
+  "generated_at": "2026-12-30T15:19:15Z",
+  "photos_enabled": true,
+  "photos_credit": "© Chambre des représentants de Belgique",
+  "presence_definition": "Un député est considéré comme présent à une séance s'il a pris part à au moins un vote nominatif. Ce n'est pas une mesure de présence physique.",
+  "sources": {
+    "votes": "Comptes rendus intégraux HTML de la Chambre (doc/PCRI/html)",
+    "members": "Liste officielle des députés (cvlist54) et API acteurs data.dekamer.be pour les dates de mandat",
+    "photos": "Portraits officiels de la Chambre, si photos_enabled"
+  },
+  "limitations": [
+    "L'API open data de la Chambre n'expose pas les votes nominatifs par député.",
+    "Les comptes rendus de la 56e législature consultés pour ce POC ne publient plus la liste des membres excusés.",
+    "Un vote enregistré ne signifie pas que le député a suivi le débat."
+  ],
+  "match_stats": {
+    "name_mentions": 25730,
+    "unmatched_mentions": 0,
+    "unmatched_rate": 0.0,
+    "unique_unmatched": []
+  },
+  "counts": {
+    "sessions": 18,
+    "sessions_with_votes": 14,
+    "votes": 187,
+    "members": 150,
+    "unmatched_names": 0
+  }
+}

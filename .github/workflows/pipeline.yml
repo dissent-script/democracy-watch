@@ -1,0 +1,61 @@
+name: Update parliamentary data
+
+on:
+  schedule:
+    # Friday 08:00 Europe/Brussels, after the usual Thursday plenary.
+    - cron: "0 8 * * 5"
+      timezone: "Europe/Brussels"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - ".github/workflows/pipeline.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+      - name: Run pipeline tests
+        run: PYTHONPATH=pipeline pytest pipeline/tests -q
+
+  update-data:
+    if: github.event_name != 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+      - name: Restore raw download cache
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: chamber-raw-${{ github.run_id }}
+          restore-keys: |
+            chamber-raw-
+      - name: Run pipeline
+        run: PYTHONPATH=pipeline python -m democracy_watch --refresh
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed web/public/data web/public/portraits
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Update Chamber absenteeism data"
+            git push
+          fi
